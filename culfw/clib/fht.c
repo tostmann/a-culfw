@@ -691,7 +691,7 @@ fht_addbuf(char *in)
   uint8_t l = strlen(in+1)/2+1; // future size of the message
   uint8_t i, j;
 
-  if((p+l-fht80b_buf) >= FHTBUF_SIZE)
+  if((p+l-fht80b_buf) > FHTBUF_SIZE)
     return 0;
 
   p[0] = l;
@@ -702,7 +702,7 @@ fht_addbuf(char *in)
         fht80b_minute = p[j];
     }
   }
-  if(p < (fht80b_buf+FHTBUF_SIZE))
+  if(p+j < (fht80b_buf+FHTBUF_SIZE))
     p[j] = 0;
   return 1;
 }
