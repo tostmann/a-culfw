@@ -39,9 +39,25 @@ measurably between the two.
 
 ## Generating Firmware (Build)
 
-By default, `pio run` builds `CUL_V3` and `CUL_V3_DUDETTE`, the two images this
-repository ships.
+By default, `pio run` builds the three images this repository ships: `CUL_V3`,
+`CUL_V3_433MHZ` and `CUL_V3_DUDETTE`.
 Other environments build only when selected explicitly.
+
+### CUL868 and CUL433
+
+Both sticks are a CUL_V3 and differ in their antenna matching. They need
+different images, because the receivers for both bands do not fit into the flash
+together:
+
+| Stick | Image | Only in this image |
+|---|---|---|
+| CUL868 | `CUL_V3` | HMS, ESA, MAX!, wireless M-Bus, LaCrosse IT+ / PCA301 |
+| CUL433 | `CUL_V3_433MHZ` | Receiving InterTechno, HomeEasy, TCM 97001 and similar temperature sensors, Oregon Scientific 2/3, Hideki and Revolt; sending Belfox (`L`) |
+
+The other image runs as well and even reports the right name, because the name
+and the default frequency come from a marker on the board, but it does not
+decode the protocols of that band. The settings in the EEPROM stay when one
+image replaces the other.
 
 ### Build Commands in the Terminal
 
@@ -88,7 +104,8 @@ make TARGET=CUL_V3_DUDETTE FREQUENCE=_868MHZ MCU=atmega32u4 \
 ### The Result
 A build copies each image it produces into the `/binaries` directory in the
 git root and records it in `manifest.json`. Only `binaries/CUL_V3.hex`,
-`binaries/CUL_V3_DUDETTE.hex` and `manifest.json` are part of the repository.
+`binaries/CUL_V3_433MHZ.hex`, `binaries/CUL_V3_DUDETTE.hex` and `manifest.json`
+are part of the repository.
 
 ## Flashing Firmware
 
@@ -100,8 +117,8 @@ avrdude -p atmega328p -c arduino -P /dev/ttyUSB0 -b 57600 -D -U flash:w:../binar
 
 ### 2. CUL V3 (ATmega32U4)
 The CUL V3 must be in bootloader mode.
-* **Web Flasher (Recommended):** Use the [busware CUL Flasher](https://install.busware.de/cul/) to transfer the `.hex` file directly from the browser.
-* **Manual (Linux/Mac):**
+* **Web Flasher (Recommended):** Use the [busware CUL Flasher](https://install.busware.de/cul/) to transfer the `.hex` file directly from the browser. It installs the image for the stick you select, CUL868 or CUL433.
+* **Manual (Linux/Mac):** On a CUL433 use `CUL_V3_433MHZ.hex` instead.
   ```bash
   dfu-programmer atmega32u4 erase
   dfu-programmer atmega32u4 flash ../binaries/CUL_V3.hex
@@ -113,7 +130,7 @@ The CUL V3 must be in bootloader mode.
 To keep the repository clean, only the final products in the `binaries/` folder are tracked. Temporary build files are ignored.
 
 **Git Whitelist Principle:**
-Only `binaries/CUL_V3.hex`, `binaries/CUL_V3_DUDETTE.hex` and `binaries/manifest.json` are explicitly allowed in the `.gitignore`. Images of other environments and all artifacts in the `.pio/` folder remain local.
+Only `binaries/CUL_V3.hex`, `binaries/CUL_V3_433MHZ.hex`, `binaries/CUL_V3_DUDETTE.hex` and `binaries/manifest.json` are explicitly allowed in the `.gitignore`. Images of other environments and all artifacts in the `.pio/` folder remain local.
 
 ## Version Numbering
 

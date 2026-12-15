@@ -38,11 +38,12 @@ jobs:
       - name: Install PlatformIO
         run: pip install -U platformio
 
-      # CUL_V3 and CUL_V3_DUDETTE are the images this repository ships (default_envs).
-      - name: Build CUL_V3 and CUL_V3_DUDETTE
+      # CUL_V3, CUL_V3_433MHZ and CUL_V3_DUDETTE are the images this repository
+      # ships (default_envs).
+      - name: Build CUL_V3, CUL_V3_433MHZ and CUL_V3_DUDETTE
         run: |
           cd culfw
-          pio run -e CUL_V3 -e CUL_V3_DUDETTE
+          pio run -e CUL_V3 -e CUL_V3_433MHZ -e CUL_V3_DUDETTE
 
       # collect_binaries.py copies the built images into binaries/ and writes
       # manifest.json.
@@ -52,6 +53,7 @@ jobs:
           name: a-culfw-${{ github.run_number }}
           path: |
             binaries/CUL_V3.hex
+            binaries/CUL_V3_433MHZ.hex
             binaries/CUL_V3_DUDETTE.hex
             binaries/manifest.json
           if-no-files-found: error

@@ -6,6 +6,14 @@ on PlatformIO and the third number is a build counter incremented by the CI
 (1.26.100 and up), so it does not continue the 2019 series. Entries from
 "1.26 (PlatformIO)" downwards belong to the old line.
 
+#### 1.32
+- New image CUL_V3_433MHZ for the CUL433, also in the web flasher. CUL_V3 is the
+  build for 868 MHz and lacks the receivers for InterTechno, HomeEasy, TCM 97001
+  and similar temperature sensors, Oregon Scientific 2/3, Hideki and Revolt, and
+  the Belfox sender (L); the receivers for both bands do not fit into one image.
+  A CUL433 that runs CUL_V3 reports its right name and frequency, but does not
+  decode any of these. CUL_V3 is unchanged by this.
+
 #### 1.31.2
 - USB: a zero-length packet from the host no longer blocks the CUL's input.
   The OUT bank of such a packet was never released, so the CUL took no more
