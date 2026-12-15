@@ -1064,9 +1064,13 @@ retry_sync:
       b->sync  = 1;
       b->state = STATE_SYNC;
 #ifdef HAS_MANCHESTER
-      if (IS433MHZ && ((hightime[CC_INSTANCE]>lowtime[CC_INSTANCE]-10 && hightime[CC_INSTANCE]<lowtime[CC_INSTANCE]+10)
-         || (hightime[CC_INSTANCE]>lowtime[CC_INSTANCE]*2-10 && hightime[CC_INSTANCE]<lowtime[CC_INSTANCE]*2+10)
-         || (hightime[CC_INSTANCE]>lowtime[CC_INSTANCE]/2-10 && hightime[CC_INSTANCE]<lowtime[CC_INSTANCE]/2+10))) {
+      // Oregon and Hideki have half bits of about 500us. The zeroes of FS20
+      // (400/400us) and S300 (855/366us) have the same shape, but a shorter period.
+      if (IS433MHZ && ((hightime[CC_INSTANCE]+lowtime[CC_INSTANCE] >= TSCALE(880)
+            && hightime[CC_INSTANCE]>lowtime[CC_INSTANCE]-10 && hightime[CC_INSTANCE]<lowtime[CC_INSTANCE]+10)
+         || (hightime[CC_INSTANCE]+lowtime[CC_INSTANCE] >= TSCALE(1344)
+            && ((hightime[CC_INSTANCE]>lowtime[CC_INSTANCE]*2-10 && hightime[CC_INSTANCE]<lowtime[CC_INSTANCE]*2+10)
+             || (hightime[CC_INSTANCE]>lowtime[CC_INSTANCE]/2-10 && hightime[CC_INSTANCE]<lowtime[CC_INSTANCE]/2+10))))) {
         b->state = STATE_MC;
         
         // Automatic clock detection. One clock-period is half the duration of the first edge.

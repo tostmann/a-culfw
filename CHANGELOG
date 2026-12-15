@@ -13,6 +13,9 @@ on PlatformIO and the third number is a build counter incremented by the CI
   the Belfox sender (L); the receivers for both bands do not fit into one image.
   A CUL433 that runs CUL_V3 reports its right name and frequency, but does not
   decode any of these. CUL_V3 is unchanged by this.
+- Builds with the receiver for Oregon and Hideki (CUL_V3_433MHZ, also nanoCUL433
+  and others) decode FS20 frames at 433 MHz. That receiver took them for
+  Manchester code and reported "om..." (clib/rf_receive.c).
 
 #### 1.31.2
 - USB: a zero-length packet from the host no longer blocks the CUL's input.
