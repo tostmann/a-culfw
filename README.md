@@ -33,7 +33,7 @@ There is no ESP32 target. A native port was started in January 2026 and removed
 again in February.
 
 Two toolchains are in play and they are not the same compiler: PlatformIO pins
-`toolchain-atmelavr@~1.50400.0` (avr-gcc 5.4.0), while the makefiles use
+`toolchain-atmelavr@~3.70300.0` (avr-gcc 7.3.0), while the makefiles use
 whatever `avr-gcc` is on the PATH (verified against 14.2.0). Code size differs
 measurably between the two.
 
